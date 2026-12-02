@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서린예술고등학교 공식 홈페이지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #1b4332; /* 메인 딥그린 컬러 /
+--secondary: #2d6a4f; / 서브 포인트 컬러 /
+--accent: #d8f3dc; / 연한 배경 포인트 /
+--bg-light: #f8faf9; / 전체 배경색 */
+--text-dark: #1f2937;
+--text-muted: #6b7280;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: 'Noto Sans KR', sans-serif;
+background-color: var(--bg-light);
+color: var(--text-dark);
+line-height: 1.6;
+}
+
+/* 상단 고정 네비게이션 */
+header {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(8px);
+border-bottom: 1px solid #e5e7eb;
+padding: 16px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo-area {
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+}
+
+.logo-emblem {
+width: 34px;
+height: 34px;
+background-color: var(--primary);
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: 'Noto Serif KR', serif;
+font-weight: 700;
+font-size: 16px;
+}
+
+.logo-text h1 {
+font-size: 17px;
+font-weight: 700;
+color: var(--primary);
+letter-spacing: -0.5px;
+}
+
+.logo-text span {
+display: block;
+font-size: 10px;
+color: var(--text-muted);
+letter-spacing: 1px;
+}
+
+.menu-btn {
+background: none;
+border: none;
+font-size: 24px;
+color: var(--primary);
+cursor: pointer;
+padding: 4px;
+}
+
+/* 사이드 드로어 메뉴 */
+.drawer {
+position: fixed;
+top: 0;
+right: -280px;
+width: 260px;
+height: 100vh;
+background: white;
+box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+z-index: 200;
+transition: right 0.3s ease;
+padding: 25px;
+display: flex;
+flex-direction: column;
+}
+
+.drawer.open {
+right: 0;
+}
+
+.drawer-close {
+align-self: flex-end;
+background: none;
+border: none;
+font-size: 24px;
+cursor: pointer;
+color: var(--text-muted);
+margin-bottom: 30px;
+}
+
+.drawer a {
+text-decoration: none;
+color: var(--text-dark);
+font-size: 16px;
+font-weight: 500;
+padding: 14px 0;
+border-bottom: 1px solid #f3f4f6;
+transition: color 0.2s;
+}
+
+.drawer a:hover {
+color: var(--secondary);
+}
+
+.overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.4);
+z-index: 150;
+}
+
+.overlay.show {
+display: block;
+}
+
+/* 메인 히어로 배너 */
+.hero {
+background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+color: white;
+padding: 90px 24px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.hero-sub {
+font-size: 11px;
+letter-spacing: 3px;
+opacity: 0.8;
+margin-bottom: 14px;
+text-transform: uppercase;
+}
+
+.hero h2 {
+font-family: 'Noto Serif KR', serif;
+font-size: 28px;
+font-weight: 700;
+line-height: 1.4;
+margin-bottom: 18px;
+}
+
+.hero p {
+font-size: 14px;
+opacity: 0.9;
+font-weight: 300;
+max-width: 480px;
+margin: 0 auto;
+}
+
+/* 공통 섹션 스타일 */
+section {
+max-width: 800px;
+margin: 0 auto;
+padding: 70px 24px;
+}
+
+.section-header {
+text-align: center;
+margin-bottom: 45px;
+}
+
+.section-eng {
+font-size: 11px;
+letter-spacing: 2.5px;
+color: var(--secondary);
+font-weight: 700;
+text-transform: uppercase;
+display: block;
+margin-bottom: 6px;
+}
+
+.section-title {
+font-family: 'Noto Serif KR', serif;
+font-size: 24px;
+color: var(--text-dark);
+position: relative;
+display: inline-block;
+padding-bottom: 14px;
+}
+
+.section-title::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 24px;
+height: 2px;
+background-color: var(--primary);
+}
+
+.section-desc {
+font-size: 13px;
+color: var(--text-muted);
+margin-top: 12px;
+}
+
+/* 공지사항 리스트 */
+.notice-board {
+border-top: 2px solid var(--primary);
+background: white;
+}
+
+.notice-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 18px 16px;
+border-bottom: 1px solid #e5e7eb;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.notice-item:hover {
+background-color: #f9fafb;
+}
+
+.notice-title {
+font-size: 14px;
+font-weight: 500;
+color: var(--text-dark);
+}
+
+.notice-tag {
+font-size: 11px;
+color: var(--secondary);
+font-weight: 700;
+margin-right: 6px;
+}
+
+.notice-date {
+font-size: 12px;
+color: var(--text-muted);
+white-space: nowrap;
+margin-left: 12px;
+}
+
+/* 학과 / 학생 소개 카드 */
+.card-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 20px;
+}
+
+.info-card {
+background: white;
+padding: 28px 22px;
+border: 1px solid #e5e7eb;
+border-radius: 6px;
+text-align: center;
+}
+
+.info-card h4 {
+font-family: 'Noto Serif KR', serif;
+font-size: 17px;
+color: var(--primary);
+margin-bottom: 10px;
+}
+
+.info-card p {
+font-size: 13px;
+color: var(--text-muted);
+}
+
+.reg-btn {
+display: inline-block;
+margin-top: 18px;
+padding: 11px 22px;
+background-color: var(--primary);
+color: white;
+text-decoration: none;
+border-radius: 4px;
+font-size: 13px;
+font-weight: 500;
+transition: background 0.2s;
+}
+
+.reg-btn:hover {
+background-color: var(--secondary);
+}
+
+/* 하단 푸터 */
+footer {
+background-color: #132a1e;
+color: rgba(255, 255, 255, 0.7);
+text-align: center;
+padding: 45px 20px;
+font-size: 12px;
+}
+
+footer strong {
+display: block;
+color: white;
+font-size: 14px;
+letter-spacing: 1px;
+margin-bottom: 8px;
+}
+
+footer p {
+margin: 4px 0;
+font-weight: 300;
+}
+
+/* 공지사항 상세 팝업 모달 */
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.5);
+z-index: 300;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+
+.modal.show {
+display: flex;
+}
+
+.modal-content {
+background: white;
+max-width: 460px;
+width: 100%;
+padding: 28px;
+border-radius: 8px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+border-bottom: 1px solid #e5e7eb;
+padding-bottom: 12px;
+margin-bottom: 16px;
+}
+
+.modal-header h3 {
+font-size: 17px;
+color: var(--primary);
+}
+
+.modal-header span {
+font-size: 12px;
+color: var(--text-muted);
+}
+
+.modal-body {
+font-size: 14px;
+color: var(--text-dark);
+line-height: 1.7;
+margin-bottom: 24px;
+white-space: pre-line;
+}
+
+.modal-close {
+width: 100%;
+padding: 10px;
+background: var(--primary);
+color: white;
+border: none;
+border-radius: 4px;
+font-size: 14px;
+cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- 상단 헤더 -->
+<header>
+<div class="logo-area" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+<div class="logo-emblem">서</div>
+<div class="logo-text">
+<h1>서린예술고등학교</h1>
+<span>SEORIN ARTS HIGH SCHOOL</span>
+</div>
+</div>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- 우측 슬라이드 메뉴 -->
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="drawer" id="drawer">
+<button class="drawer-close" onclick="toggleMenu()">✕</button>
+<a href="#hero" onclick="toggleMenu()">학교 홈</a>
+<a href="#about" onclick="toggleMenu()">건학이념 및 전공</a>
+<a href="#notice" onclick="toggleMenu()">공지사항</a>
+<a href="#students" onclick="toggleMenu()">재학생 명부</a>
+<a href="#footer" onclick="toggleMenu()">학교 정보</a>
+</nav>
+
+<!-- 메인 배너 -->
+<div class="hero" id="hero">
+<div class="hero-sub">SEORIN ARTS HIGH SCHOOL · EST. 1998</div>
+<h2>깊은 사유와 예술적 감성,<br>세상을 울리는 배움의 터전</h2>
+<p>자유로운 영혼들이 모여 각자의 빛깔을 완성하는 공간,<br>서린예술고등학교에 오신 것을 환영합니다.</p>
+</div>
+
+<!-- 전공 및 학교 소개 섹션 -->
+<section id="about">
+<div class="section-header">
+<span class="section-eng">DEPARTMENTS</span>
+<h3 class="section-title">전공 안내</h3>
+<p class="section-desc">서린예술고등학교의 3대 핵심 예술 교육 과정입니다.</p>
+</div>
+<div class="card-grid">
+<div class="info-card">
+<h4>미술조형과</h4>
+<p>순수 회화부터 현대 조형까지, 시대를 기록하는 시각 예술가를 양성합니다.</p>
+</div>
+<div class="info-card">
+<h4>음악연주과</h4>
+<p>섬세한 감성과 완벽한 기교로 무대 위에서 숨 쉬는 연주자를 길러냅니다.</p>
+</div>
+<div class="info-card">
+<h4>문예창작과</h4>
+<p>언어의 깊이를 탐구하고 인간과 세계를 통찰하는 작가를 배출합니다.</p>
+</div>
+</div>
+</section>
+
+<!-- 공지사항 섹션 -->
+<section id="notice" style="padding-top: 10px;">
+<div class="section-header">
+<span class="section-eng">SCHOOL NOTICE</span>
+<h3 class="section-title">공지사항</h3>
+<p class="section-desc">클릭하시면 상세 가정통신문 내용을 확인하실 수 있습니다.</p>
+</div>
+
+<div class="notice-board">
+<div class="notice-item" onclick="openModal('2026학년도 2학기 정기 실기발표회 안내', '2026.11.28', '재학생 여러분 안녕하십니까.\n\n한 학기 동안 갈고닦은 실력을 선보이는 정기 실기발표회가 본교 대강당 및 전시관에서 개최됩니다.\n\n- 일시: 2026년 12월 15일(화) 14:00\n- 장소: 서린아트홀 및 제1전시실\n- 대상: 전교생 및 학부모')">
+<div class="notice-title"><span class="notice-tag">[학사]</span>2026학년도 2학기 정기 실기발표회 안내</div>
+<div class="notice-date">2026.11.28</div>
+</div>
+<div class="notice-item" onclick="openModal('동계 방학 중 실기실 및 연습실 개방 시간표', '2026.11.21', '방학 기간 중 개인 연습 및 작품 활동을 원하는 학생은 사전에 담임교사의 승인을 받아 출입증을 발급받으시기 바랍니다.\n\n- 개방 시간: 평일 09:00 ~ 21:00\n- 야간 잔류 시 반드시 당직실에 명단 기재 요망')">
+<div class="notice-title"><span class="notice-tag">[시설]</span>동계 방학 중 실기실 및 연습실 개방 시간표</div>
+<div class="notice-date">2026.11.21</div>
+</div>
+<div class="notice-item" onclick="openModal('교내 기숙사(청람관) 동계 퇴사 및 입사 규정 공지', '2026.11.14', '기숙사 사생 여러분께 안내드립니다.\n\n겨울방학 정기 퇴사일은 12월 24일 오전 11시까지입니다. 개인 짐 반출 및 호실 점검을 완료한 뒤 사감실에 열쇠를 반납해 주시기 바랍니다.')">
+<div class="notice-title"><span class="notice-tag">[생활]</span>교내 기숙사(청람관) 동계 퇴사 및 입사 규정 공지</div>
+<div class="notice-date">2026.11.14</div>
+</div>
+</div>
+</section>
+
+<!-- 재학생 프로필(자캐 명단) 섹션 -->
+<section id="students" style="padding-top: 10px;">
+<div class="section-header">
+<span class="section-eng">STUDENT DIRECTORY</span>
+<h3 class="section-title">재학생 명부</h3>
+<p class="section-desc">본교에 재학 중인 학생들의 프로필입니다.</p>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSf6cRSjiMI5wjxO-v1amsHBZS7YjHJ9P6Lw3iA55yY-Rt9eCA/viewform?usp=header" target="_blank" class="reg-btn">
++ 재학생 프로필 등록하기
+</a>
+</div>
+
+<div class="card-grid" id="student-list">
+<p style="text-align:center; color:#6b7280; grid-column: 1/-1; font-size:13px;">학생 명단을 불러오는 중입니다...</p>
+</div>
+</section>
+
+<!-- 하단 푸터 -->
+<footer id="footer">
+<strong>서린예술고등학교 · SEORIN ARTS HIGH SCHOOL</strong>
+<p>깊은 사유와 예술적 감성, 세상을 울리는 배움의 터전</p>
+<p>본 사이트는 창작 세계관을 위해 제작된 가상 학교 홈페이지입니다.</p>
+<p style="margin-top: 14px; opacity: 0.5;">© 2026 SEORIN ARTS HIGH SCHOOL. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<!-- 공지사항 상세 팝업 모달 -->
+<div class="modal" id="noticeModal" onclick="closeModal(event)">
+<div class="modal-content" onclick="event.stopPropagation()">
+<div class="modal-header">
+<h3 id="modalTitle">제목</h3>
+<span id="modalDate">날짜</span>
+</div>
+<div class="modal-body" id="modalBody">내용</div>
+<button class="modal-close" onclick="closeModal()">닫기</button>
+</div>
+</div>
+
+<script>
+function toggleMenu() {
+document.getElementById('drawer').classList.toggle('open');
+document.getElementById('overlay').classList.toggle('show');
+}
+
+function openModal(title, date, body) {
+document.getElementById('modalTitle').innerText = title;
+document.getElementById('modalDate').innerText = date;
+document.getElementById('modalBody').innerText = body;
+document.getElementById('noticeModal').classList.add('show');
+}
+
+function closeModal() {
+document.getElementById('noticeModal').classList.remove('show');
+}
+
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1gBPBxoGvPmQ2vD-XSoNtxzukOLW4jnqsJHbc9wQYurU/export?format=csv";
+
+function parseCSVLine(line) {
+const result = [];
+let current = '';
+let inQuotes = false;
+for (let i = 0; i < line.length; i++) {
+const char = line[i];
+if (char === '"') {
+inQuotes = !inQuotes;
+} else if (char === ',' && !inQuotes) {
+result.push(current.trim());
+current = '';
+} else {
+current += char;
+}
+}
+result.push(current.trim());
+return result;
+}
+
+async function loadStudents() {
+const container = document.getElementById('student-list');
+
+try {
+const response = await fetch(SHEET_CSV_URL);
+if (!response.ok) throw new Error('Network response was not ok');
+const data = await response.text();
+const rows = data.split(/\r?\n/).slice(1);
+container.innerHTML = '';
+
+let count = 0;
+rows.forEach(row => {
+if (!row.trim()) return;
+const cols = parseCSVLine(row);
+const timestamp = cols[0] || '';
+const profileUrl = cols[1] || '';
+
+if (!profileUrl) return;
+count++;
+
+const regDate = timestamp.split(' ')[0] || '신입생';
+const safeUrl = profileUrl.startsWith('http') ? profileUrl : 'https://' + profileUrl;
+
+const card = document.createElement('div');
+card.className = 'info-card';
+card.innerHTML = &lt;div style="font-size:11px; color:#2d6a4f; font-weight:700;"&gt;STUDENT #${String(count).padStart(2, '0')}</div>
+<h4 style="margin:8px 0 6px;">재학생 프로필 ${count}&lt;/h4&gt; &lt;p style="font-size:12px; margin-bottom:14px;"&gt;등록일: ${regDate}</p>
+<a href="${safeUrl}" target="_blank" style="display:inline-block; padding:8px 16px; background:#f0fdf4; color:#1b4332; border:1px solid #2d6a4f; border-radius:4px; text-decoration:none; font-size:12px; font-weight:500;"&gt; 프로필 열람하기 ↗ &lt;/a&gt;;
+container.appendChild(card);
+});
+
+if (count === 0) {
+container.innerHTML = '<p style="text-align:center; color:#6b7280; grid-column: 1/-1; font-size:13px;">아직 등록된 학생이 없습니다. 첫 번째 학생으로 등록해 보세요!</p>';
+}
+} catch (e) {
+container.innerHTML = '<p style="text-align:center; color:#e53e3e; grid-column: 1/-1; font-size:13px;">명단을 불러오지 못했습니다. 구글 시트 [웹에 게시] 설정을 확인해 주세요.</p>';
+}
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>
